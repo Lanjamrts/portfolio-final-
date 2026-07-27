@@ -11,7 +11,6 @@ const translations = {
       cta: "Me contacter",
     },
     hero: {
-      badge: "Disponible pour des opportunités",
       headlineLine1: ["Développeur"],
       headlineLine2: ["Full-Stack"],
       roles: [
@@ -125,7 +124,6 @@ const translations = {
       cta: "Contact me",
     },
     hero: {
-      badge: "Available for opportunities",
       headlineLine1: ["Full-Stack"],
       headlineLine2: ["Developer"],
       roles: [

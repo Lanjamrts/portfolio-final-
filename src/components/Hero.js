@@ -73,42 +73,6 @@ const css = `
     align-items: center; gap: 60px;
   }
 
-  /* ── Badge ── */
-  .hero__badge {
-    display: inline-flex; align-items: center; gap: 10px;
-    padding: 7px 18px; border-radius: 100px;
-    border: 1px solid rgba(0,245,212,0.25);
-    background: rgba(0,245,212,0.06);
-    margin-bottom: 36px;
-    width: fit-content;
-    animation: slideDown 0.7s var(--ease-out) 0.1s both;
-    position: relative; overflow: hidden;
-  }
-  .hero__badge::before {
-    content: ''; position: absolute;
-    top: 0; left: -100%;
-    width: 100%; height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(0,245,212,0.12), transparent);
-    animation: badgeShimmer 3s linear infinite;
-  }
-  @keyframes badgeShimmer { to { left: 100%; } }
-  .hero__badge-dot {
-    width: 7px; height: 7px; border-radius: 50%;
-    background: #4ade80;
-    box-shadow: 0 0 10px rgba(74,222,128,0.8);
-    animation: dotPulse 2s ease-in-out infinite;
-    flex-shrink: 0;
-  }
-  @keyframes dotPulse {
-    0%, 100% { transform: scale(1); box-shadow: 0 0 10px rgba(74,222,128,0.8); }
-    50%       { transform: scale(0.8); box-shadow: 0 0 4px rgba(74,222,128,0.4); }
-  }
-  .hero__badge-text {
-    font-family: var(--font-mono); font-size: 11px;
-    letter-spacing: 0.1em; color: var(--accent);
-    text-transform: uppercase; white-space: nowrap;
-  }
-
   /* ── Split-text headline ── */
   .hero__headline {
     font-family: var(--font-display); font-weight: 800;
@@ -576,11 +540,6 @@ export default function Hero() {
       <div className="container hero__inner">
         <div className="hero__content">
 
-          <div className="hero__badge">
-            <div className="hero__badge-dot" />
-            <span className="hero__badge-text">{t("hero.badge")}</span>
-          </div>
-
           <h1 className="hero__headline">
             <span className="hero__headline-line">
               {line1.map((w, i) => (
@@ -688,20 +647,12 @@ export default function Hero() {
               <span>{t("hero.floatBadge1")}</span>
             </div>
             <div className="hero__float-badge hero__float-badge--br">
-              <span className="hero__float-badge-icon">🚀</span>
               <span>{t("hero.floatBadge2")}</span>
             </div>
           </div>
         </div>
       </div>
 
-      <div className="hero__scroll"
-        onClick={() => document.getElementById("about")?.scrollIntoView({ behavior: "smooth" })}>
-        <span className="hero__scroll-text">{t("hero.scroll")}</span>
-        <div className="hero__scroll-mouse">
-          <div className="hero__scroll-wheel" />
-        </div>
-      </div>
-    </section>
+      </section>
   );
 }
