@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { flushSync } from "react-dom";
 import { LanguageProvider, useLanguage } from "./LanguageContext.js";
 import Navbar   from "./components/Navbar.js";
 import Hero     from "./components/Hero.js";
@@ -210,6 +211,26 @@ const globalCSS = `
       scroll-behavior: auto !important;
     }
   }
+
+  /* ── Transition de thème : cercle depuis le bouton ── */
+  :root { --vt-x: 50%; --vt-y: 50%; }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+  ::view-transition-new(root) {
+    animation: vt-reveal 550ms cubic-bezier(0.4, 0, 0.2, 1) both;
+  }
+  @keyframes vt-reveal {
+    from { clip-path: circle(0% at var(--vt-x) var(--vt-y)); }
+    to   { clip-path: circle(150% at var(--vt-x) var(--vt-y)); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    ::view-transition-new(root),
+    ::view-transition-old(root) { animation: none !important; }
+  }
 `;
 
 // ─── Inject CSS ───────────────────────────────────────────────────────────────
@@ -265,8 +286,32 @@ export default function App() {
     meta.setAttribute("content", color);
   }, [theme]);
 
-  const toggleTheme = () => {
-    setTheme((prev) => (prev === "dark" ? "light" : "dark"));
+  const toggleTheme = (e) => {
+    const next = theme === "dark" ? "light" : "dark";
+    const reduce =
+      typeof window.matchMedia === "function" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const canTransition =
+      typeof document.startViewTransition === "function" && !reduce;
+
+    if (!canTransition) {
+      setTheme(next);
+      return;
+    }
+
+    const x = e && typeof e.clientX === "number" ? e.clientX : window.innerWidth - 48;
+    const y = e && typeof e.clientY === "number" ? e.clientY : 40;
+
+    const transition = document.startViewTransition(() => {
+      flushSync(() => setTheme(next));
+    });
+
+    transition.ready
+      .then(() => {
+        document.documentElement.style.setProperty("--vt-x", `${x}px`);
+        document.documentElement.style.setProperty("--vt-y", `${y}px`);
+      })
+      .catch(() => {});
   };
 
   return (
