@@ -1,72 +1,63 @@
 import { useEffect } from "react";
 import { useLanguage } from "../LanguageContext.js";
 import { OWNER } from "../data/portfolioData.js";
+import FanoronaBoard from "./FanoronaBoard.js";
 
 const css = `
   /* ── Hero ── */
   .hero {
-    padding-top: 84px;
-    padding-bottom: 48px;
+    padding-top: clamp(108px, 15vh, 150px);
+    padding-bottom: var(--section-py);
   }
 
   .hero__inner {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    gap: 48px;
-    align-items: start;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: clamp(36px, 5vw, 72px);
+    align-items: center;
   }
 
   .hero__name {
     font-family: var(--font-display);
-    font-size: clamp(30px, 5vw, 46px);
+    font-size: clamp(44px, 7vw, 76px);
     font-weight: 700;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
-    color: var(--text-primary);
-    margin-bottom: 10px;
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    color: var(--text);
+    margin-bottom: 16px;
   }
 
   .hero__roles {
-    font-size: 16px;
+    font-size: clamp(16px, 1.6vw, 18px);
     line-height: 1.5;
-    color: var(--text-secondary);
-    margin-bottom: 14px;
+    color: var(--accent-text);
+    font-weight: 600;
+    margin-bottom: 16px;
   }
 
   .hero__bio {
-    font-size: 17px;
-    line-height: 1.6;
-    color: var(--text-secondary);
-    max-width: 62ch;
-    margin-bottom: 20px;
+    font-size: clamp(16px, 1.6vw, 18px);
+    line-height: 1.65;
+    color: var(--text-2);
+    max-width: 58ch;
+    margin-bottom: 32px;
   }
 
   .hero__actions {
     display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 12px;
-    margin-bottom: 14px;
-  }
-
-  .hero__links {
-    display: flex;
     flex-wrap: wrap;
-    gap: 4px 20px;
-  }
-  .hero__links .link {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    padding: 8px 0;
-    font-size: 16px;
+    gap: 14px;
+    margin-bottom: 22px;
   }
 
+  .hero__links,
   .hero__socials {
     display: flex;
     flex-wrap: wrap;
-    gap: 4px 20px;
+    gap: 6px 26px;
   }
+  .hero__links { margin-bottom: 18px; }
+  .hero__links .link,
   .hero__socials .link {
     display: inline-flex;
     align-items: center;
@@ -75,28 +66,62 @@ const css = `
     font-size: 16px;
   }
 
+  /* ── Média : photo en arche + plateau ── */
+  .hero__media {
+    position: relative;
+    width: min(430px, 100%);
+    justify-self: end;
+  }
+
   .hero__photo {
-    width: 120px;
-    height: 120px;
-    flex-shrink: 0;
-    border: 1px solid var(--border);
-    border-radius: 4px;
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 999px 999px var(--radius) var(--radius);
     overflow: hidden;
   }
   .hero__photo img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center 20%;
+    object-position: center 18%;
     display: block;
   }
 
-  @media (max-width: 768px) {
-    .hero { padding-top: 76px; padding-bottom: 36px; }
-    .hero__inner { grid-template-columns: 1fr; gap: 0; }
-    .hero__photo { display: none; }
-    .hero__socials { display: none; }
-    .hero__bio { font-size: 16px; }
+  .hero__board {
+    position: absolute;
+    left: -7%;
+    bottom: 7%;
+    width: 66%;
+    padding: 10px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.22);
+    transform: rotate(-7deg);
+  }
+
+  @media (max-width: 860px) {
+    .hero__inner { grid-template-columns: 1fr; gap: 40px; }
+    .hero__media {
+      justify-self: center;
+      width: min(360px, 100%);
+      margin-bottom: 8px;
+    }
+    .hero__board {
+      left: 2%;
+      bottom: -4%;
+      width: 62%;
+      transform: rotate(-6deg);
+    }
+  }
+
+  @media (max-width: 480px) {
+    .hero { padding-top: 96px; }
+    .hero__actions .btn-primary,
+    .hero__actions .btn-outline { width: 100%; }
+    .hero__board { left: 4%; width: 64%; padding: 8px; }
   }
 `;
 
@@ -132,30 +157,30 @@ export default function Hero() {
             >
               {t("hero.viewProjects")}
             </button>
+            <button
+              className="btn-outline"
+              onClick={() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })}
+            >
+              {t("hero.contactMe")}
+            </button>
+          </div>
 
-            <div className="hero__links">
-              <button
-                className="link"
-                onClick={() => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })}
-              >
-                {t("hero.contactMe")}
-              </button>
-              <a
-                href="/ANDRIANJATOVO-Lanja-Mirantsoa.pdf"
-                target="_blank"
-                rel="noreferrer"
-                className="link"
-              >
-                {t("hero.viewCv")}
-              </a>
-              <a
-                href="/ANDRIANJATOVO-Lanja-Mirantsoa.pdf"
-                download="CV-Lanja-Mirantsoa.pdf"
-                className="link"
-              >
-                {t("hero.downloadCv")}
-              </a>
-            </div>
+          <div className="hero__links">
+            <a
+              href="/ANDRIANJATOVO-Lanja-Mirantsoa.pdf"
+              target="_blank"
+              rel="noreferrer"
+              className="link"
+            >
+              {t("hero.viewCv")}
+            </a>
+            <a
+              href="/ANDRIANJATOVO-Lanja-Mirantsoa.pdf"
+              download="CV-Lanja-Mirantsoa.pdf"
+              className="link"
+            >
+              {t("hero.downloadCv")}
+            </a>
           </div>
 
           <div className="hero__socials">
@@ -177,11 +202,16 @@ export default function Hero() {
           </div>
         </div>
 
-        {OWNER.avatar && (
-          <div className="hero__photo">
-            <img src={OWNER.avatar} alt={OWNER.fullName} />
+        <div className="hero__media">
+          {OWNER.avatar && (
+            <div className="hero__photo">
+              <img src={OWNER.avatar} alt={OWNER.fullName} />
+            </div>
+          )}
+          <div className="hero__board">
+            <FanoronaBoard />
           </div>
-        )}
+        </div>
       </div>
     </section>
   );
