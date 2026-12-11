@@ -7,84 +7,108 @@ const css = `
   .projects__filters {
     display: flex;
     flex-wrap: wrap;
-    gap: 0 6px;
-    margin-bottom: 22px;
+    gap: 10px;
+    margin-bottom: clamp(28px, 4vw, 44px);
   }
   .projects__filter {
     display: inline-flex;
     align-items: center;
     min-height: 44px;
-    padding: 10px 8px;
+    padding: 10px 22px;
     font-family: var(--font-body);
     font-size: 15px;
-    color: var(--text-secondary);
-    border: none;
-    background: none;
-    border-bottom: 2px solid transparent;
-    transition: color 150ms ease, border-color 150ms ease;
+    color: var(--text-2);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    transition: color 160ms var(--ease), border-color 160ms var(--ease),
+                background-color 160ms var(--ease);
   }
-  .projects__filter:hover { color: var(--text-primary); }
+  .projects__filter:hover {
+    color: var(--accent-text);
+    border-color: var(--accent-text);
+  }
   .projects__filter.is-active {
-    color: var(--text-primary);
+    color: var(--btn-fg);
+    background: var(--accent-text);
+    border-color: var(--accent-text);
     font-weight: 600;
-    border-bottom-color: var(--accent);
   }
 
   .projects__list {
     list-style: none;
-    border-top: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(28px, 3.5vw, 48px) clamp(24px, 3vw, 40px);
   }
 
   .project {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) 200px;
-    gap: 24px;
-    align-items: start;
-    padding: 26px 0;
-    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+    animation: project-in 460ms var(--ease) both;
+    animation-delay: calc(var(--i, 0) * 50ms);
   }
-  .project--featured {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    column-gap: 40px;
+  @keyframes project-in {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  .project--featured,
+  .project--wide {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: clamp(24px, 3vw, 44px);
+    align-items: center;
   }
 
   .project__category {
     display: block;
-    font-size: 14px;
-    color: var(--text-muted);
-    margin-bottom: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent-text);
+    margin-bottom: 8px;
   }
 
   .project__title {
     font-family: var(--font-display);
-    font-size: clamp(20px, 2.4vw, 26px);
-    font-weight: 600;
-    line-height: 1.3;
-    letter-spacing: -0.01em;
-    color: var(--text-primary);
-    margin-bottom: 8px;
+    font-size: clamp(22px, 2.6vw, 30px);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    margin-bottom: 10px;
+  }
+  .project--featured .project__title {
+    font-size: clamp(30px, 4vw, 46px);
   }
 
   .project__desc {
     font-size: 16px;
-    line-height: 1.6;
-    color: var(--text-secondary);
-    max-width: 65ch;
-    margin-bottom: 10px;
+    line-height: 1.65;
+    color: var(--text-2);
+    max-width: 62ch;
+    margin-bottom: 12px;
   }
+  .project--featured .project__desc { font-size: 17px; }
 
   .project__techs {
-    font-size: 15px;
+    font-size: 14px;
     line-height: 1.6;
-    color: var(--text-muted);
-    max-width: 65ch;
-    margin-bottom: 8px;
+    color: var(--text-2);
+    max-width: 62ch;
+    margin-bottom: 6px;
+    opacity: 0.85;
   }
 
   .project__links {
     display: flex;
     flex-wrap: wrap;
-    gap: 4px 20px;
+    gap: 4px 22px;
   }
   .project__links .link {
     display: inline-flex;
@@ -94,34 +118,45 @@ const css = `
     font-size: 16px;
   }
 
-  .project__media { display: block; }
+  .project__media {
+    display: block;
+    position: relative;
+    order: -1;
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
   .project__media img {
     width: 100%;
     aspect-ratio: 16 / 10;
     object-fit: cover;
-    border: 1px solid var(--border);
-    border-radius: 4px;
     display: block;
+    transition: transform 450ms var(--ease);
+  }
+  .project__media:hover img { transform: scale(1.05); }
+  .project__media--contain img {
+    object-fit: contain;
+    padding: 16px;
   }
 
   .projects__footer {
-    border-top: 1px solid var(--border);
-    margin-top: 32px;
-    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    margin-top: clamp(40px, 6vw, 72px);
+    padding-top: clamp(20px, 3vw, 32px);
   }
   .projects__footer p {
     font-size: 16px;
-    line-height: 1.6;
-    color: var(--text-secondary);
+    line-height: 1.7;
+    color: var(--text-2);
     max-width: 65ch;
   }
   .projects__footer p + p { margin-top: 8px; }
 
   @media (max-width: 860px) {
-    .project,
-    .project--featured { grid-template-columns: 1fr; }
-    .project:not(.project--featured) .project__media { display: none; }
-    .project { padding: 22px 0; }
+    .projects__list { grid-template-columns: 1fr; }
+    .project--featured,
+    .project--wide { grid-template-columns: 1fr; gap: 18px; }
   }
 `;
 
@@ -141,12 +176,15 @@ export default function Projects() {
     (p) => activeFilter === "Tous" || p.category === activeFilter
   );
 
+  const isAlone = filtered.length === 2;
+
   return (
     <section id="projects" className="projects section">
       <div className="container">
         <div className="section-head">
           <h2>
-            {t("projects.heading")} {t("projects.headingAccent")}
+            {t("projects.heading")}{" "}
+            <span className="section-head__accent">{t("projects.headingAccent")}</span>
           </h2>
         </div>
 
@@ -164,58 +202,66 @@ export default function Projects() {
           ))}
         </div>
 
-        <ul className="projects__list">
-          {filtered.map((project, i) => (
-            <li
-              key={project.id}
-              className={`project${i === 0 ? " project--featured" : ""}`}
-            >
-              <div className="project__text">
-                <span className="project__category">{project.category}</span>
-                <h3 className="project__title">{project.title}</h3>
-                <p className="project__desc">
-                  {lang === "en" ? project.descriptionEn : project.description}
-                </p>
-                <p className="project__techs">{project.techs.join(" · ")}</p>
-                <div className="project__links">
-                  <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="link"
-                  >
-                    {t("projects.codeSource")}
-                  </a>
-                  {project.demo && (
+        <ul className="projects__list" key={activeFilter}>
+          {filtered.map((project, i) => {
+            const layout =
+              i === 0 ? " project--featured" : isAlone ? " project--wide" : "";
+            const contain = project.image?.includes("madaprix")
+              ? " project__media--contain"
+              : "";
+            return (
+              <li
+                key={project.id}
+                className={`project${layout}`}
+                style={{ "--i": i }}
+              >
+                <div className="project__text">
+                  <span className="project__category">{project.category}</span>
+                  <h3 className="project__title">{project.title}</h3>
+                  <p className="project__desc">
+                    {lang === "en" ? project.descriptionEn : project.description}
+                  </p>
+                  <p className="project__techs">{project.techs.join(" · ")}</p>
+                  <div className="project__links">
                     <a
-                      href={project.demo}
+                      href={project.github}
                       target="_blank"
                       rel="noreferrer"
                       className="link"
                     >
-                      {t("projects.viewSite")}
+                      {t("projects.codeSource")}
                     </a>
-                  )}
+                    {project.demo && (
+                      <a
+                        href={project.demo}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="link"
+                      >
+                        {t("projects.viewSite")}
+                      </a>
+                    )}
+                  </div>
                 </div>
-              </div>
 
-              {project.image && (
-                <a
-                  href={project.demo || project.github}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="project__media"
-                  aria-label={`${t("projects.previewLabel")} ${project.title}`}
-                >
-                  <img
-                    src={project.image}
-                    alt={`Aperçu ${project.title}`}
-                    loading="lazy"
-                  />
-                </a>
-              )}
-            </li>
-          ))}
+                {project.image && (
+                  <a
+                    href={project.demo || project.github}
+                    target="_blank"
+                    rel="noreferrer"
+                    className={`project__media${contain}`}
+                    aria-label={`${t("projects.previewLabel")} ${project.title}`}
+                  >
+                    <img
+                      src={project.image}
+                      alt={`Aperçu ${project.title}`}
+                      loading="lazy"
+                    />
+                  </a>
+                )}
+              </li>
+            );
+          })}
         </ul>
 
         <div className="projects__footer">
