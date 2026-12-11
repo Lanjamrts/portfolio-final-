@@ -19,7 +19,7 @@ const css = `
 
   .hero__name {
     font-family: var(--font-display);
-    font-size: clamp(44px, 7vw, 76px);
+    font-size: clamp(32px, 6vw, 76px);
     font-weight: 700;
     line-height: 1.02;
     letter-spacing: -0.03em;
@@ -102,8 +102,8 @@ const css = `
     transform: rotate(-7deg);
   }
 
-  @media (max-width: 860px) {
-    .hero__inner { grid-template-columns: 1fr; gap: 40px; }
+  @media (max-width: 1000px) {
+    .hero__inner { grid-template-columns: minmax(0, 1fr); gap: 40px; }
     .hero__media {
       justify-self: center;
       width: min(360px, 100%);
